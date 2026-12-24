@@ -7,39 +7,39 @@
     { "hdr": "DADF", "type": "motor" }
   ],
   "commands": [
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "0100"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "0100"}, "freq": 1,
   "signals": [
     {"id": "R5_STEER_ANGLE", "path": "Movement", "fmt": { "len": 16, "max": 3276.8, "min": -3276.7, "div": 10, "add": -3276.7, "unit": "degrees" }, "name": "Steering wheel angle", "description": "Layout from CanZE for the Zoe, same reply length. Not checked against another reading."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B00"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B00"}, "freq": 1,
   "signals": [
     {"id": "R5_WHEEL_FL", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B01"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B01"}, "freq": 1,
   "signals": [
     {"id": "R5_WHEEL_FR", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B02"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B02"}, "freq": 1,
   "signals": [
     {"id": "R5_WHEEL_RL", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B03"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B03"}, "freq": 1,
   "signals": [
     {"id": "R5_WHEEL_RR", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B07"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B07"}, "freq": 1,
   "signals": [
     {"id": "R5_ACCEL_ESC", "path": "Movement", "fmt": { "len": 8, "max": 12.8, "min": -12.7, "div": 10, "add": -12.7, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration, brake module", "description": "Probable. An accelerometer, so the slope of the road counts. Its zero is slightly off."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0B"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0B"}, "freq": 1,
   "signals": [
     {"id": "R5_LAT_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 2.56, "min": -2.54, "div": 50, "add": -2.54, "unit": "gravity" }, "name": "Lateral acceleration", "suggestedMetric": "lateralAcceleration", "description": "Layout from the Zoe, same reply length. Not checked on this car: neither the scale nor the side that reads positive."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0E"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0E"}, "freq": 1,
   "signals": [
     {"id": "R5_BRAKE_P", "path": "Brakes", "fmt": { "len": 8, "max": 127, "min": -128, "sign": true, "unit": "bars" }, "name": "Brake pressure", "description": "Probable. The scale comes from CanZE for the Zoe and was not checked against a pressure."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B11"}, "freq": 5,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B11"}, "freq": 1,
   "signals": [
     {"id": "R5_BRAKE_PEDAL_ESC", "path": "Brakes", "name": "Brake pedal state, brake module", "description": "Probable, few readings. The unavailable state comes from CanZE for the Zoe.", "fmt": {"len": 8, "map": {
           "0":   { "description": "Released",    "value": "RELEASED" },
@@ -188,7 +188,7 @@
   "signals": [
     {"id": "R5_RAW_DADA_0196", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 0196", "description": "Captured to learn this reply's layout. Candidate: temperature of a drivetrain part."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019F"}, "freq": 10,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019F"}, "freq": 2,
   "signals": [
     {"id": "R5_RAW_DADA_019F", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 019F", "description": "Captured to learn this reply's layout. Candidate: a torque, (raw - 10240) / 10 Nm, close to the motor torque but not equal to it."}
   ]},
@@ -204,7 +204,7 @@
   "signals": [
     {"id": "R5_IGNITION", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Ignition"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F0"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F0"}, "freq": 0.25,
   "signals": [
     {"id": "R5_VSS_01F0", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
@@ -212,7 +212,7 @@
   "signals": [
     {"id": "R5_BRAKE_PEDAL", "path": "Brakes", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Brake pedal pressed", "description": "Reads 1 while the module is asleep."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F5"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F5"}, "freq": 0.5,
   "signals": [
     {"id": "R5_ACCEL_PEDAL", "path": "Control", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "percent" }, "name": "Accelerator pedal position", "description": "Probable. The full travel of the pedal was not read, so the scale is extrapolated."}
   ]},
@@ -225,11 +225,11 @@
         }}
     }
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "026C"}, "freq": 10,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "026C"}, "freq": 2,
   "signals": [
     {"id": "R5_MOTOR_TRQ_2", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Motor torque, second reading", "description": "Probable. Follows the motor torque at the same scale."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0291"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0291"}, "freq": 0.5,
   "signals": [
     {"id": "R5_LONG_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 12.8, "min": -12.7, "mul": -1, "div": 10, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration", "suggestedMetric": "longitudinalAcceleration", "description": "Computed by the car from its speed, so the slope does not count."}
   ]},
@@ -239,22 +239,22 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0299"}, "freq": 5,
   "signals": [
-    {"id": "R5_PT_RESPONSE", "path": "Control", "name": "Powertrain response", "description": "Comfort reads Normal. In the custom drive mode this shows the engine setting of that mode, so the custom mode itself is not visible.", "suggestedMetric": "driveMode", "fmt": {"len": 8, "map": {
+    {"id": "R5_PT_RESPONSE", "path": "Control", "name": "Powertrain response", "description": "Comfort reads Normal. In the custom drive mode this shows the engine setting of that mode, so the custom mode itself is not visible.", "fmt": {"len": 8, "map": {
           "0": { "description": "Normal", "value": "NORMAL" },
           "1": { "description": "Eco",    "value": "ECO" },
           "2": { "description": "Sport",  "value": "SPORT" }
         }}
     }
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A1"}, "freq": 10,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A1"}, "freq": 2,
   "signals": [
     {"id": "R5_ACCEL_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Torque requested by the accelerator", "description": "Probable. May keep an old value at standstill."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A2"}, "freq": 10,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A2"}, "freq": 2,
   "signals": [
     {"id": "R5_RAW_DADA_02A2", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 02A2", "description": "Captured to learn this reply's layout. Candidate: braking demand, in the second byte, unit unknown."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A3"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A3"}, "freq": 0.5,
   "signals": [
     {"id": "R5_MOTOR_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Motor torque", "description": "Negative when regenerating."}
   ]},
@@ -266,7 +266,7 @@
   "signals": [
     {"id": "R5_LIMITER", "path": "Cruise control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Speed limiter"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02C8"}, "freq": 10,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02C8"}, "freq": 2,
   "signals": [
     {"id": "R5_RAW_DADA_02C8", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADA 22 02C8", "description": "Captured to learn this reply's layout. Candidate: power reserve, 0 to 100."}
   ]},
@@ -299,7 +299,7 @@
   "signals": [
     {"id": "R5_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Atmospheric pressure", "suggestedMetric": "barometricPressure", "description": "Probable. Falls as the altitude rises, but by less than expected."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0394"}, "freq": 5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0394"}, "freq": 1,
   "signals": [
     {"id": "R5_VSS_DISP", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed, displayed", "description": "Never reads below 20 km/h, even at standstill."}
   ]},
@@ -354,7 +354,7 @@
   "signals": [
     {"id": "R5_CHG_E_SINCE_RESET", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "kilowattHours" }, "name": "Energy charged since last reset", "description": "Whole kilowatt-hours. Restarts from zero at times, perhaps when the trouble codes are cleared."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "3066"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "3066"}, "freq": 0.5,
   "signals": [
     {"id": "R5_DRIVER_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Torque requested by the driver"}
   ]},
@@ -389,7 +389,7 @@
   "signals": [
     {"id": "R5_TRACTION_P_MAX", "path": "Drivetrain", "fmt": { "len": 32, "max": 4294967295, "unit": "watts" }, "name": "Traction power limit", "description": "Reads 100 when the car is not ready to drive."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30B1"}, "freq": 5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30B1"}, "freq": 1,
   "signals": [
     {"id": "R5_MOTOR_P", "path": "Drivetrain", "fmt": { "len": 32, "max": 2147483647, "min": -2147483648, "sign": true, "unit": "watts" }, "name": "Motor mechanical power", "description": "Probable. Reads 100 at rest, not 0."}
   ]},
@@ -409,7 +409,7 @@
   "signals": [
     {"id": "R5_CHG_CNT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charges longer than five minutes, count", "description": "Probable."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30DC"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30DC"}, "freq": 0.5,
   "signals": [
     {"id": "R5_MOTOR_RPM", "path": "Drivetrain", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "rpm" }, "name": "Motor speed"}
   ]},
@@ -513,31 +513,31 @@
   "signals": [
     {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "Traction battery state of charge, user", "suggestedMetric": "stateOfCharge", "description": "User state of charge, computed by the battery controller. Not the percentage of the dashboard: the two differ by a few points near empty and near full."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 3600,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 60,
   "signals": [
-    {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health", "suggestedMetric": "stateOfHealth", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health", "suggestedMetric": "stateOfHealth"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9005"}, "freq": 1,
   "signals": [
     {"id": "R5_OPEN_CIRCUIT_V", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Traction battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9006"}, "freq": 10,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9006"}, "freq": 1,
   "signals": [
     {"id": "R5_AVG_V_CELLS", "path": "Battery", "fmt": { "len": 32, "max": 1000, "div": 1024, "unit": "volts" }, "name": "Sum of cell voltages"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9007"}, "freq": 10,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9007"}, "freq": 1,
   "signals": [
     {"id": "R5_HIGHEST_CELL_V_LEVEL", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Highest cell voltage level"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9008"}, "freq": 10,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9008"}, "freq": 1,
   "signals": [
     {"id": "R5_CELL_HIGHEST_V", "path": "Battery", "fmt": { "len": 8, "max": 256, "add": 1, "unit": "scalar" }, "name": "Cell with the highest voltage"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9009"}, "freq": 10,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9009"}, "freq": 1,
   "signals": [
     {"id": "R5_LOWEST_CELL_V_LEVEL", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Lowest cell voltage level"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "900A"}, "freq": 10,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "900A"}, "freq": 1,
   "signals": [
     {"id": "R5_CELL_LOWEST_V", "path": "Battery", "fmt": { "len": 8, "max": 256, "add": 1, "unit": "scalar" }, "name": "Cell with the lowest voltage"}
   ]},
@@ -549,7 +549,7 @@
   "signals": [
     {"id": "R5_DCHG_P_MAX", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilowatts" }, "name": "Maximum discharge power", "description": "Layout from CanZE for the Zoe, same reply length. Not checked against another reading. Not shown to be a real limit."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9011"}, "freq": 10,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9011"}, "freq": 1,
   "signals": [
     {"id": "R5_COMPUTER_POWER_SUP", "path": "Electrical", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Computer power supply"}
   ]},
@@ -1056,17 +1056,17 @@
   "signals": [
     {"id": "R5_TRACTION_BAT_INPUT_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery input water temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 3600,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 60,
   "signals": [
     {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Mileage stored by the battery", "description": "Updated in steps, not continuously. May read lower than the odometer of the car, by an offset of its own."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F6"}, "freq": 60,
   "signals": [
-    {"id": "R5_TRACTION_BAT_SERVICE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery service plug interlock", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_TRACTION_BAT_SERVICE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery service plug interlock"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F7"}, "freq": 60,
   "signals": [
-    {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9210"}, "freq": 3600,
   "signals": [
@@ -1076,44 +1076,44 @@
   "signals": [
     {"id": "R5_HVBAT_CHG_CNT", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charge counter, battery controller", "description": "Goes up at the end of a charge. What it counts exactly is not established."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 30,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 60,
   "signals": [
-    {"id": "R5_TRACTION_BAT",             "path": "Battery.Faults", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating",       "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."},
-    {"id": "R5_CELLS_OVERVOLAGE",         "path": "Battery.Faults", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high",            "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."},
-    {"id": "R5_TRACTION_BAT_OVERCURRENT", "path": "Battery.Faults", "fmt": {"bix": 2, "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery, current too high", "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."},
-    {"id": "R5_CELLS_UNDERVOLTAGE",       "path": "Battery.Faults", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too low",             "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."}
+    {"id": "R5_TRACTION_BAT",             "path": "Battery.Faults", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating"},
+    {"id": "R5_CELLS_OVERVOLAGE",         "path": "Battery.Faults", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high"},
+    {"id": "R5_TRACTION_BAT_OVERCURRENT", "path": "Battery.Faults", "fmt": {"bix": 2, "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery, current too high"},
+    {"id": "R5_CELLS_UNDERVOLTAGE",       "path": "Battery.Faults", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too low"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9221"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9221"}, "freq": 10,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_1", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 1", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_BUSBAR_V_NO_1", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9222"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9222"}, "freq": 10,
   "signals": [
     {"id": "R5_BUSBAR_V_NO_2", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 2"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9223"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9223"}, "freq": 10,
   "signals": [
     {"id": "R5_BUSBAR_V_NO_3", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 3"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9224"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9224"}, "freq": 10,
   "signals": [
     {"id": "R5_BUSBAR_V_NO_4", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 4"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9225"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9225"}, "freq": 10,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_5", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 5", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_BUSBAR_V_NO_5", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 5"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9226"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9226"}, "freq": 10,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_6", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 6", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_BUSBAR_V_NO_6", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 6"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9227"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9227"}, "freq": 10,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_7", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 7", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_BUSBAR_V_NO_7", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 7"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9228"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9228"}, "freq": 10,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_8", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 8", "description": "Meaning taken from other models. The value was not checked against another reading."}
+    {"id": "R5_BUSBAR_V_NO_8", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 8"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9241"}, "freq": 30,
   "signals": [
@@ -1147,7 +1147,7 @@
   "signals": [
     {"id": "R5_BMS_MODE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Battery controller mode", "description": "Layout from CanZE for the Zoe, same reply length. Not checked against another reading."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9261"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9261"}, "freq": 30,
   "signals": [
     {"id": "R5_ABS_TIME_SINCE_FIRST", "path": "Stats", "fmt": { "len": 24, "max": 16777215, "unit": "minutes" }, "name": "Absolute time since first ignition"}
   ]},
@@ -1175,9 +1175,9 @@
   "signals": [
     {"id": "R5_RAW_DADB_9363", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADB 22 9363", "description": "Captured to learn this reply's layout. Candidate: state of health, raw / 100 percent."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 3600,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 60,
   "signals": [
-    {"id": "R5_FAULT_FINDING", "path": "ECU", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Fault finding version"}
+    {"id": "R5_FAULT_FINDING", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Fault finding version"}
   ]},
 { "hdr": "DADC", "rax": "DAF1DC", "fcm1": true, "cmd": {"22": "9015"}, "freq": 60,
   "signals": [
