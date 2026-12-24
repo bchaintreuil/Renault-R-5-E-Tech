@@ -41,7 +41,7 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B11"}, "freq": 5,
   "signals": [
-    {"id": "R5_BRAKE_PEDAL_ESC", "path": "Brakes", "name": "Brake pedal state, brake module", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car.", "fmt": {"len": 8, "map": {
+    {"id": "R5_BRAKE_PEDAL_ESC", "path": "Brakes", "name": "Brake pedal state, brake module", "description": "Probable. Read as pressed during two slowdowns, only one of them confirmed by the other brake pedal read. The unavailable state comes from the Zoe.", "fmt": {"len": 8, "map": {
           "0":   { "description": "Released",    "value": "RELEASED" },
           "1":   { "description": "Pressed",     "value": "PRESSED" },
           "255": { "description": "Unavailable", "value": "UNAVAILABLE" }
@@ -90,7 +90,7 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C21"}, "freq": 3600,
   "signals": [
-    {"id": "R5_TP_CAL_DIST", "path": "Tires", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance since tire calibration", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_CAL_DIST", "path": "Tires", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance since tire calibration", "description": "Restarts from zero when the tire pressure calibration is reset from the screen of the car. Read on two occasions only."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D0B"}, "freq": 60,
   "signals": [
@@ -235,7 +235,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0296"}, "freq": 5,
   "signals": [
-    {"id": "R5_PARKING_BRAKE_0296", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Parking brake", "description": "Reads 0 with the brake applied while the car is asleep and not charging."}
+    {"id": "R5_PARKING_BRAKE_0296", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Parking brake", "description": "Has once read 0 with the brake applied, while the car was asleep."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0299"}, "freq": 5,
   "signals": [
@@ -290,10 +290,11 @@
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0338"}, "freq": 2,
   "signals": [
     {"id": "R5_CRUISE_STATE", "path": "Cruise control", "name": "Cruise control state", "fmt": {"len": 8, "map": {
-          "0": { "description": "Off",        "value": "OFF" },
-          "3": { "description": "Selected",   "value": "SELECTED" },
-          "4": { "description": "Suspended",  "value": "SUSPENDED" },
-          "6": { "description": "Regulating", "value": "ACTIVE" }
+          "0": { "description": "Off",                                   "value": "OFF" },
+          "3": { "description": "Selected",                              "value": "SELECTED" },
+          "4": { "description": "Suspended",                             "value": "SUSPENDED" },
+          "6": { "description": "Regulating",                            "value": "ACTIVE" },
+          "8": { "description": "Transient, when the car becomes ready", "value": "TRANSIENT" }
         }}
     }
   ]},
@@ -382,21 +383,22 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30A2"}, "freq": 5,
   "signals": [
-    {"id": "R5_CHG_PROGRESS", "path": "Battery.Charging", "name": "Charge progress", "fmt": {"len": 8, "map": {
-          "0": { "description": "No session",            "value": "NONE" },
-          "1": { "description": "Waiting for the timer", "value": "WAITING" },
-          "2": { "description": "Finished",              "value": "FINISHED" },
-          "3": { "description": "Charging",              "value": "CHARGING" }
+    {"id": "R5_CHG_PROGRESS", "path": "Battery.Charging", "name": "Charge progress", "description": "Probable. State 6 was read only twice, with the flap open and no plug seen yet: its exact meaning is not settled.", "fmt": {"len": 8, "map": {
+          "0": { "description": "No session",              "value": "NONE" },
+          "1": { "description": "Waiting for the timer",   "value": "WAITING" },
+          "2": { "description": "Finished",                "value": "FINISHED" },
+          "3": { "description": "Charging",                "value": "CHARGING" },
+          "6": { "description": "Flap open, no plug seen", "value": "FLAP_OPEN" }
         }}
     }
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30AF"}, "freq": 5,
   "signals": [
-    {"id": "R5_TRACTION_P_MAX", "path": "Drivetrain", "fmt": { "len": 32, "max": 4294967295, "unit": "watts" }, "name": "Traction power limit"}
+    {"id": "R5_TRACTION_P_MAX", "path": "Drivetrain", "fmt": { "len": 32, "max": 4294967295, "unit": "watts" }, "name": "Traction power limit", "description": "Reads 100 when the car is not ready to drive."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30B1"}, "freq": 5,
   "signals": [
-    {"id": "R5_MOTOR_P", "path": "Drivetrain", "fmt": { "len": 32, "max": 2147483647, "min": -2147483648, "sign": true, "unit": "watts" }, "name": "Motor mechanical power"}
+    {"id": "R5_MOTOR_P", "path": "Drivetrain", "fmt": { "len": 32, "max": 2147483647, "min": -2147483648, "sign": true, "unit": "watts" }, "name": "Motor mechanical power", "description": "Probable. Reads 100 at rest, not 0."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30B7"}, "freq": 5,
   "signals": [
@@ -420,7 +422,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "3186"}, "freq": 60,
   "signals": [
-    {"id": "R5_V2L_LIMIT", "path": "Battery.Charging", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "V2L discharge limit", "description": "In percent of the dashboard."}
+    {"id": "R5_V2L_LIMIT", "path": "Battery.Charging", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "V2L discharge limit", "description": "Setting shown on the screen of the car. Whether V2L stops at that displayed percentage was not tested."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "31B3"}, "freq": 5,
   "signals": [
@@ -484,7 +486,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "502C"}, "freq": 5,
   "signals": [
-    {"id": "R5_CHG_P_SUPPLIED", "path": "Battery.Charging", "fmt": { "len": 16, "max": 3276.75, "div": 20, "unit": "kilowatts" }, "name": "Charging power supplied to the car"}
+    {"id": "R5_CHG_P_SUPPLIED", "path": "Battery.Charging", "fmt": { "len": 16, "max": 3276.75, "div": 20, "unit": "kilowatts" }, "name": "Charging power supplied to the car", "description": "Keeps a small value after the end of a DC charge while the plug is in."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "502D"}, "freq": 5,
   "signals": [
@@ -500,7 +502,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E187"}, "freq": 5,
   "signals": [
-    {"id": "R5_PILOT_DUTY", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "percent" }, "name": "Charging pilot duty cycle"}
+    {"id": "R5_PILOT_DUTY", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "percent" }, "name": "Charging pilot duty cycle", "description": "Reads 100 once a DC charge is over with the plug still in, which is not an offer of current."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F446"}, "freq": 30,
   "signals": [
@@ -520,7 +522,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 3600,
   "signals": [
-    {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health", "suggestedMetric": "stateOfHealth"}
+    {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health", "suggestedMetric": "stateOfHealth", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9005"}, "freq": 1,
   "signals": [
@@ -572,7 +574,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9018"}, "freq": 10,
   "signals": [
-    {"id": "R5_CHG_P_MAX", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilowatts" }, "name": "Maximum charge power"}
+    {"id": "R5_CHG_P_MAX", "path": "Battery.Charging", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilowatts" }, "name": "Maximum charge power", "description": "Not a ceiling: at times the actual power exceeds it by a few kilowatts in the first minutes of a DC charge."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9019"}, "freq": 30,
   "signals": [
@@ -1067,11 +1069,11 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F6"}, "freq": 60,
   "signals": [
-    {"id": "R5_TRACTION_BAT_SERVICE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery service plug interlock"}
+    {"id": "R5_TRACTION_BAT_SERVICE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery service plug interlock", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F7"}, "freq": 60,
   "signals": [
-    {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock"}
+    {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9210"}, "freq": 3600,
   "signals": [
@@ -1090,7 +1092,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9221"}, "freq": 60,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_1", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 1"}
+    {"id": "R5_BUSBAR_V_NO_1", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 1", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9222"}, "freq": 60,
   "signals": [
@@ -1106,19 +1108,19 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9225"}, "freq": 60,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_5", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 5"}
+    {"id": "R5_BUSBAR_V_NO_5", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 5", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9226"}, "freq": 60,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_6", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 6"}
+    {"id": "R5_BUSBAR_V_NO_6", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 6", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9227"}, "freq": 60,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_7", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 7"}
+    {"id": "R5_BUSBAR_V_NO_7", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 7", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9228"}, "freq": 60,
   "signals": [
-    {"id": "R5_BUSBAR_V_NO_8", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 8"}
+    {"id": "R5_BUSBAR_V_NO_8", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 8", "description": "Meaning taken from other models. The value was not checked against another reading."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9241"}, "freq": 30,
   "signals": [
@@ -1130,7 +1132,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9243"}, "freq": 60,
   "signals": [
-    {"id": "R5_E_CHG", "path": "Battery.Charging", "fmt": { "len": 32, "max": 4294967.2949999999, "div": 1000, "unit": "kilowattHours" }, "name": "Energy charged, total"}
+    {"id": "R5_E_CHG", "path": "Battery.Charging", "fmt": { "len": 32, "max": 4294967.2949999999, "div": 1000, "unit": "kilowattHours" }, "name": "Energy charged into the battery, total", "description": "Counts what enters the battery during charges, not the energy billed by the station. The increase was checked, not the absolute value."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9245"}, "freq": 60,
   "signals": [
