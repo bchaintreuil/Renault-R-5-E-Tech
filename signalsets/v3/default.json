@@ -50,7 +50,7 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B15"}, "freq": 2,
   "signals": [
-    {"id": "R5_BRAKE_LIGHTS", "path": "Lights", "name": "Brake lights", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car.", "fmt": {"len": 8, "map": {
+    {"id": "R5_BRAKE_LIGHTS", "path": "Lights", "name": "Brake lights", "description": "Meaning and reply length from the Zoe. Not told apart from the brake pedal yet.", "fmt": {"len": 8, "map": {
           "0": { "description": "Off", "value": "OFF" },
           "1": { "description": "On",  "value": "ON" }
         }}
@@ -58,35 +58,35 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C00"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_PUNCTURE_FL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Front left puncture warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL1_FL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 1, front left", "description": "The Zoe files call it a puncture indicator. It has read neither 0 nor 1 here, perhaps 'not available': not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C01"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_PUNCTURE_FR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Front right puncture warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL1_FR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 1, front right", "description": "The Zoe files call it a puncture indicator. It has read neither 0 nor 1 here, perhaps 'not available': not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C02"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_PUNCTURE_RL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear left puncture warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL1_RL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 1, rear left", "description": "The Zoe files call it a puncture indicator. It has read neither 0 nor 1 here, perhaps 'not available': not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C03"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_PUNCTURE_RR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear right puncture warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL1_RR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 1, rear right", "description": "The Zoe files call it a puncture indicator. It has read neither 0 nor 1 here, perhaps 'not available': not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C04"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_LEAK_FL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Front left slow leak warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL2_FL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 2, front left", "description": "Meaning unknown, from 0 to 255. The Zoe files call it a slow leak indicator, but it is not a yes or no here: not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C05"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_LEAK_FR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Front right slow leak warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL2_FR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 2, front right", "description": "Meaning unknown, from 0 to 255. The Zoe files call it a slow leak indicator, but it is not a yes or no here: not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C06"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_LEAK_RL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear left slow leak warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL2_RL", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 2, rear left", "description": "Meaning unknown, from 0 to 255. The Zoe files call it a slow leak indicator, but it is not a yes or no here: not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C07"}, "freq": 60,
   "signals": [
-    {"id": "R5_TP_LEAK_RR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear right slow leak warning", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_TP_VAL2_RR", "path": "Tires", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Tire monitoring value 2, rear right", "description": "Meaning unknown, from 0 to 255. The Zoe files call it a slow leak indicator, but it is not a yes or no here: not to be taken for a warning."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4C21"}, "freq": 3600,
   "signals": [
@@ -94,11 +94,11 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D0B"}, "freq": 60,
   "signals": [
-    {"id": "R5_RAW_DA2D_4D0B", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DA2D 22 4D0B", "description": "Captured to learn this reply's layout. Candidate: parking brake force, right."}
+    {"id": "R5_RAW_DA2D_4D0B", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DA2D 22 4D0B", "description": "Captured to learn this reply's layout. Candidate: parking brake force, right, perhaps in newtons, zero when released."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D0C"}, "freq": 60,
   "signals": [
-    {"id": "R5_RAW_DA2D_4D0C", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DA2D 22 4D0C", "description": "Captured to learn this reply's layout. Candidate: parking brake force, left."}
+    {"id": "R5_RAW_DA2D_4D0C", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DA2D 22 4D0C", "description": "Captured to learn this reply's layout. Candidate: parking brake force, left, perhaps in newtons, zero when released."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D11"}, "freq": 10,
   "signals": [
@@ -115,7 +115,7 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D14"}, "freq": 300,
   "signals": [
-    {"id": "R5_BRAKE_DISC_T_MAX", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "celsius" }, "name": "Highest brake disc temperature", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_BRAKE_DISC_T_MAX", "path": "Brakes", "fmt": { "len": 16, "max": 65535, "unit": "celsius" }, "name": "Highest brake disc temperature", "description": "Meaning and reply length from the Zoe. Did not change between two surveys: perhaps a stored record or a constant, not a live temperature."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D16"}, "freq": 3600,
   "signals": [
@@ -149,7 +149,7 @@
   ]},
 { "hdr": "DA98", "rax": "DAF198", "fcm1": true, "cmd": {"22": "301B"}, "freq": 30,
   "signals": [
-    {"id": "R5_RAW_DA98_301B", "path": "Climate", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DA98 22 301B", "description": "Captured to learn this reply's layout. Candidate: thermal circuit temperature, raw - 40 celsius."}
+    {"id": "R5_COOLANT_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Battery coolant temperature, thermal module", "description": "Probable. Agrees with the coolant temperature of the battery module, at a few moments only."}
   ]},
 { "hdr": "DA98", "rax": "DAF198", "fcm1": true, "cmd": {"22": "3026"}, "freq": 30,
   "signals": [
@@ -190,7 +190,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019F"}, "freq": 10,
   "signals": [
-    {"id": "R5_RAW_DADA_019F", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 019F", "description": "Captured to learn this reply's layout. Candidate: motor torque, (raw - 10240) / 10 Nm."}
+    {"id": "R5_RAW_DADA_019F", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 019F", "description": "Captured to learn this reply's layout. Candidate: a torque, (raw - 10240) / 10 Nm, close to the motor torque but not equal to it."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01BA"}, "freq": 5,
   "signals": [
@@ -227,7 +227,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "026C"}, "freq": 10,
   "signals": [
-    {"id": "R5_RAW_DADA_026C", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 026C", "description": "Captured to learn this reply's layout. Candidate: motor torque, (raw - 20000) / 10 Nm."}
+    {"id": "R5_MOTOR_TRQ_2", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Motor torque, second reading", "description": "Probable. Follows the motor torque at the same scale."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0291"}, "freq": 1,
   "signals": [
@@ -248,7 +248,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A1"}, "freq": 10,
   "signals": [
-    {"id": "R5_RAW_DADA_02A1", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 02A1", "description": "Captured to learn this reply's layout. Candidate: torque requested by the accelerator, (raw - 20000) / 10 Nm."}
+    {"id": "R5_ACCEL_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Torque requested by the accelerator", "description": "Probable. May keep an old value at standstill."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A2"}, "freq": 10,
   "signals": [
@@ -311,7 +311,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0432"}, "freq": 3600,
   "signals": [
-    {"id": "R5_T_TRACTION", "path": "Stats", "fmt": { "len": 32, "max": 4294967295, "unit": "seconds" }, "name": "Time in traction"}
+    {"id": "R5_T_TRACTION", "path": "Stats", "fmt": { "len": 32, "max": 2147483647, "min": -2147483648, "add": -2147483648, "unit": "seconds" }, "name": "Time in traction", "description": "Counted from 0x80000000. This zero was checked on a neighboring counter only and is assumed here."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0433"}, "freq": 300,
   "signals": [
@@ -358,7 +358,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "305F"}, "freq": 60,
   "signals": [
-    {"id": "R5_CHG_E_RECENT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "kilowattHours" }, "name": "Energy charged, recent"}
+    {"id": "R5_CHG_E_SINCE_RESET", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "kilowattHours" }, "name": "Energy charged since last reset", "description": "Whole kilowatt-hours. Clearing the fault codes probably resets it."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "3066"}, "freq": 1,
   "signals": [
@@ -432,7 +432,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "31D5"}, "freq": 60,
   "signals": [
-    {"id": "R5_RAW_DADA_31D5", "path": "Climate", "fmt": { "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "Raw value of DADA 22 31D5", "description": "Captured to learn this reply's layout. Candidate: energy taken by the cabin heating, joules."}
+    {"id": "R5_RAW_DADA_31D5", "path": "Climate", "fmt": { "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "Raw value of DADA 22 31D5", "description": "Captured to learn this reply's layout. Candidate: energy taken by the cabin heating, joules, perhaps counted from 0x80000000."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "31D8"}, "freq": 3600,
   "signals": [
@@ -516,7 +516,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9002"}, "freq": 10,
   "signals": [
-    {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "TEST 1 - Traction battery state of charge, user", "suggestedMetric": "stateOfCharge", "description": "Not the percentage of the dashboard, whose formula is still to be confirmed."}
+    {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "Traction battery state of charge, user", "suggestedMetric": "stateOfCharge", "description": "Not the percentage of the dashboard, whose formula is still to be confirmed."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 3600,
   "signals": [
@@ -964,18 +964,18 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "912F"}, "freq": 60,
   "signals": [
-    {"id": "R5_T_SENS_MODULE_N_12", "path": "Battery", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #12"},
-    {"id": "R5_T_SENS_MODULE_N_11", "path": "Battery", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #11"},
-    {"id": "R5_T_SENS_MODULE_N_10", "path": "Battery", "fmt": {"bix": 22, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #10"},
-    {"id": "R5_T_SENS_MODULE_N_9",  "path": "Battery", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #9"},
-    {"id": "R5_T_SENS_MODULE_N_8",  "path": "Battery", "fmt": {"bix": 24, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #8"},
-    {"id": "R5_T_SENS_MODULE_N_7",  "path": "Battery", "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #7"},
-    {"id": "R5_T_SENS_MODULE_N_6",  "path": "Battery", "fmt": {"bix": 26, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #6"},
-    {"id": "R5_T_SENS_MODULE_N_5",  "path": "Battery", "fmt": {"bix": 27, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #5"},
-    {"id": "R5_T_SENS_MODULE_N_4",  "path": "Battery", "fmt": {"bix": 28, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #4"},
-    {"id": "R5_T_SENS_MODULE_N_3",  "path": "Battery", "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #3"},
-    {"id": "R5_T_SENS_MODULE_N_2",  "path": "Battery", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #2"},
-    {"id": "R5_T_SENS_MODULE_N_1",  "path": "Battery", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #1"}
+    {"id": "R5_T_SENS_MODULE_N_12", "path": "Battery.Faults", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #12", "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_11", "path": "Battery.Faults", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #11", "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_10", "path": "Battery.Faults", "fmt": {"bix": 22, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #10", "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_9",  "path": "Battery.Faults", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #9",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_8",  "path": "Battery.Faults", "fmt": {"bix": 24, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #8",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_7",  "path": "Battery.Faults", "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #7",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_6",  "path": "Battery.Faults", "fmt": {"bix": 26, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #6",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_5",  "path": "Battery.Faults", "fmt": {"bix": 27, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #5",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_4",  "path": "Battery.Faults", "fmt": {"bix": 28, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #4",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_3",  "path": "Battery.Faults", "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #3",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_2",  "path": "Battery.Faults", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #2",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_1",  "path": "Battery.Faults", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #1",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9131"}, "freq": 60,
   "signals": [
@@ -1063,7 +1063,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 3600,
   "signals": [
-    {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Traction battery total mileage"}
+    {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Odometer stored by the battery", "description": "Updated in steps, not continuously. May read lower than the odometer of the car, by an offset of its own."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F6"}, "freq": 60,
   "signals": [
@@ -1083,10 +1083,10 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 30,
   "signals": [
-    {"id": "R5_TRACTION_BAT",             "path": "Battery", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating"},
-    {"id": "R5_CELLS_OVERVOLAGE",         "path": "Battery", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high"},
-    {"id": "R5_TRACTION_BAT_OVERCURRENT", "path": "Battery", "fmt": {"bix": 2, "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery, current too high"},
-    {"id": "R5_CELLS_UNDERVOLTAGE",       "path": "Battery", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too low"}
+    {"id": "R5_TRACTION_BAT",             "path": "Battery.Faults", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating",       "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."},
+    {"id": "R5_CELLS_OVERVOLAGE",         "path": "Battery.Faults", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high",            "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."},
+    {"id": "R5_TRACTION_BAT_OVERCURRENT", "path": "Battery.Faults", "fmt": {"bix": 2, "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery, current too high", "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."},
+    {"id": "R5_CELLS_UNDERVOLTAGE",       "path": "Battery.Faults", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too low",             "description": "Meaning taken from other models, not checked. The reply has 8 bytes, of which only four bits are decoded here."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9221"}, "freq": 60,
   "signals": [
@@ -1158,11 +1158,11 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9268"}, "freq": 3600,
   "signals": [
-    {"id": "R5_HVBAT_SOHR_CHG", "path": "Battery", "fmt": { "len": 16, "max": 754.35, "min": 99, "div": 100, "add": 99, "unit": "percent" }, "name": "Resistance health, charging", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_HVBAT_SOHR_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "percent" }, "name": "Resistance health, charging", "description": "Meaning and reply length from the Zoe. The scale of the Zoe does not fit here: raw / 100 is a guess, not checked."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9269"}, "freq": 3600,
   "signals": [
-    {"id": "R5_HVBAT_SOHR_DCHG", "path": "Battery", "fmt": { "len": 16, "max": 754.35, "min": 99, "div": 100, "add": 99, "unit": "percent" }, "name": "Resistance health, discharging", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_HVBAT_SOHR_DCHG", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "percent" }, "name": "Resistance health, discharging", "description": "Meaning and reply length from the Zoe. The scale of the Zoe does not fit here: raw / 100 is a guess, not checked."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9284"}, "freq": 1,
   "signals": [
@@ -1262,19 +1262,19 @@
   ]},
 { "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "7079"}, "freq": 30,
   "signals": [
-    {"id": "R5_RAW_DADF_7079", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADF 22 7079", "description": "Captured to learn this reply's layout. Candidate: inverter temperature, raw - 40 celsius."}
+    {"id": "R5_RAW_DADF_7079", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADF 22 7079", "description": "Captured to learn this reply's layout. Candidate: inverter electronics temperature, raw - 40 celsius, falls after a stop."}
   ]},
 { "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "707E"}, "freq": 30,
   "signals": [
-    {"id": "R5_RAW_DADF_707E", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADF 22 707E", "description": "Captured to learn this reply's layout. Candidate: inverter temperature, raw - 40 celsius."}
+    {"id": "R5_RAW_DADF_707E", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADF 22 707E", "description": "Captured to learn this reply's layout. Candidate: inverter electronics temperature, raw - 40 celsius, falls after a stop."}
   ]},
 { "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "7082"}, "freq": 30,
   "signals": [
-    {"id": "R5_RAW_DADF_7082", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADF 22 7082", "description": "Captured to learn this reply's layout. Candidate: inverter temperature, raw - 40 celsius."}
+    {"id": "R5_RAW_DADF_7082", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw value of DADF 22 7082", "description": "Captured to learn this reply's layout. Candidate: inverter electronics temperature, raw - 40 celsius, falls after a stop."}
   ]},
 { "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "7091"}, "freq": 30,
   "signals": [
-    {"id": "R5_RAW_DADF_7091", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADF 22 7091", "description": "Captured to learn this reply's layout. Candidate: high voltage at the inverter, raw / 10 V."}
+    {"id": "R5_INV_V", "path": "Drivetrain", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "High voltage at the inverter", "description": "Probable. Close to the pack voltage each time both were read."}
   ]}
 ],
 "signalGroups": [
