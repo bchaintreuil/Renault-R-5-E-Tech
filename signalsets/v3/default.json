@@ -33,7 +33,7 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0B"}, "freq": 5,
   "signals": [
-    {"id": "R5_LAT_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 2.56, "min": -2.54, "div": 50, "add": -2.54, "unit": "gravity" }, "name": "Lateral acceleration", "description": "Layout from the Zoe, same reply length. Not checked against another reading on this car."}
+    {"id": "R5_LAT_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 2.56, "min": -2.54, "div": 50, "add": -2.54, "unit": "gravity" }, "name": "Lateral acceleration", "suggestedMetric": "lateralAcceleration", "description": "Layout from the Zoe, same reply length. Not checked on this car: neither the scale nor the side that reads positive."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0E"}, "freq": 5,
   "signals": [
@@ -285,11 +285,11 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0324"}, "freq": 60,
   "signals": [
-    {"id": "R5_HVBAT_CAPACITY", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "kilowattHours" }, "name": "Usable energy at full charge", "suggestedMetric": "tractionBatteryCapacity", "description": "Whole kWh. Rises with the battery temperature."}
+    {"id": "R5_HVBAT_CAPACITY", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "kilowattHours" }, "name": "Usable energy at 100 % user state of charge", "suggestedMetric": "tractionBatteryCapacity", "description": "Whole kWh. Rises with the battery temperature."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0338"}, "freq": 2,
   "signals": [
-    {"id": "R5_CRUISE_STATE", "path": "Cruise control", "name": "Cruise control state", "fmt": {"len": 8, "map": {
+    {"id": "R5_CRUISE_STATE", "path": "Cruise control", "name": "Cruise control state", "description": "Only the state Regulating means that the car holds its speed. Selected can stay on with the ignition off.", "suggestedMetric": "cruiseActive", "fmt": {"len": 8, "map": {
           "0": { "description": "Off",                                   "value": "OFF" },
           "3": { "description": "Selected",                              "value": "SELECTED" },
           "4": { "description": "Suspended",                             "value": "SUSPENDED" },
@@ -518,7 +518,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9002"}, "freq": 10,
   "signals": [
-    {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "Traction battery state of charge, user", "suggestedMetric": "stateOfCharge", "description": "Not the percentage of the dashboard, whose formula is still to be confirmed."}
+    {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "Traction battery state of charge, user", "suggestedMetric": "stateOfCharge", "description": "User state of charge, computed by the battery module. Not the percentage of the dashboard: the two differ by a few points near empty and near full."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 3600,
   "signals": [
@@ -966,18 +966,18 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "912F"}, "freq": 60,
   "signals": [
-    {"id": "R5_T_SENS_MODULE_N_12", "path": "Battery.Faults", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #12", "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_11", "path": "Battery.Faults", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #11", "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_10", "path": "Battery.Faults", "fmt": {"bix": 22, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #10", "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_9",  "path": "Battery.Faults", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #9",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_8",  "path": "Battery.Faults", "fmt": {"bix": 24, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #8",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_7",  "path": "Battery.Faults", "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #7",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_6",  "path": "Battery.Faults", "fmt": {"bix": 26, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #6",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_5",  "path": "Battery.Faults", "fmt": {"bix": 27, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #5",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_4",  "path": "Battery.Faults", "fmt": {"bix": 28, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #4",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_3",  "path": "Battery.Faults", "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #3",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_2",  "path": "Battery.Faults", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #2",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."},
-    {"id": "R5_T_SENS_MODULE_N_1",  "path": "Battery.Faults", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #1",  "description": "Fault flag, not checked. The Zoe gives two bits to each sensor, so the module number may be wrong."}
+    {"id": "R5_T_SENS_MODULE_N_12", "path": "Battery.Faults", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #12", "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_11", "path": "Battery.Faults", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #11", "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_10", "path": "Battery.Faults", "fmt": {"bix": 22, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #10", "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_9",  "path": "Battery.Faults", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #9",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_8",  "path": "Battery.Faults", "fmt": {"bix": 24, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #8",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_7",  "path": "Battery.Faults", "fmt": {"bix": 25, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #7",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_6",  "path": "Battery.Faults", "fmt": {"bix": 26, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #6",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_5",  "path": "Battery.Faults", "fmt": {"bix": 27, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #5",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_4",  "path": "Battery.Faults", "fmt": {"bix": 28, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #4",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_3",  "path": "Battery.Faults", "fmt": {"bix": 29, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #3",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_2",  "path": "Battery.Faults", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #2",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."},
+    {"id": "R5_T_SENS_MODULE_N_1",  "path": "Battery.Faults", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor fault, module #1",  "description": "Fault flag, not checked. CanZE gives two bits to each sensor on the Zoe, so the module number may be wrong."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9131"}, "freq": 60,
   "signals": [
@@ -1065,7 +1065,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 3600,
   "signals": [
-    {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Odometer stored by the battery", "description": "Updated in steps, not continuously. May read lower than the odometer of the car, by an offset of its own."}
+    {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Mileage stored by the battery", "description": "Updated in steps, not continuously. May read lower than the odometer of the car, by an offset of its own."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F6"}, "freq": 60,
   "signals": [
@@ -1277,6 +1277,15 @@
 { "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "7091"}, "freq": 30,
   "signals": [
     {"id": "R5_INV_V", "path": "Drivetrain", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "High voltage at the inverter", "description": "Probable. Close to the pack voltage each time both were read."}
+  ]},
+{ "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "F401"}, "freq": 60,
+  "signals": [
+    {"id": "R5_INV_MIL",     "path": "DTCs", "fmt": {          "len": 1, "max": 1,   "unit": "offon"  }, "name": "Malfunction indicator lamp, inverter", "suggestedMetric": "checkEngineLightOn", "description": "Standard layout of PID 01, not checked. Inverter only."},
+    {"id": "R5_INV_DTC_CNT", "path": "DTCs", "fmt": {"bix": 1, "len": 7, "max": 127, "unit": "scalar" }, "name": "Stored trouble codes, inverter",       "suggestedMetric": "storedDTCCount",     "description": "Standard layout of PID 01, not checked. Inverter only: codes stored by other modules are not counted."}
+  ]},
+{ "hdr": "DADF", "rax": "DAF1DF", "fcm1": true, "cmd": {"22": "F431"}, "freq": 60,
+  "signals": [
+    {"id": "R5_INV_CLR_DIST", "path": "DTCs", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance since trouble codes cleared, inverter", "suggestedMetric": "distanceSinceDTCsCleared", "description": "Standard layout of PID 31, not checked. Counted by the inverter itself: PID 31, answered by the charger, gives another distance."}
   ]}
 ],
 "signalGroups": [
