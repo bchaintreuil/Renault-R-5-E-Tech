@@ -94,11 +94,11 @@
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D0B"}, "freq": 60,
   "signals": [
-    {"id": "R5_EPB_F_R_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Parking brake force right, raw", "description": "Not checked."}
+    {"id": "R5_EPB_F_R_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Parking brake force right, raw", "description": "Zero when released, and the same high value each time the brake is applied, so perhaps a target. The unit is not known."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D0C"}, "freq": 60,
   "signals": [
-    {"id": "R5_EPB_F_L_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Parking brake force left, raw", "description": "Not checked."}
+    {"id": "R5_EPB_F_L_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Parking brake force left, raw", "description": "Zero when released, and the same high value each time the brake is applied, so perhaps a target. The unit is not known."}
   ]},
 { "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4D11"}, "freq": 10,
   "signals": [
@@ -182,15 +182,15 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0189"}, "freq": 10,
   "signals": [
-    {"id": "R5_REFRIG_P_RAW", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Refrigerant pressure, raw", "description": "Not checked."}
+    {"id": "R5_REFRIG_P_RAW", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Refrigerant pressure, raw", "description": "Probable. Follows the raw value of a sensor that is not read here. The unit is not known."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0196"}, "freq": 30,
   "signals": [
-    {"id": "R5_RAW_DADA_0196", "path": "Drivetrain", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Raw value of DADA 22 0196", "description": "Captured to learn this reply's layout. Candidate: temperature of a drivetrain part."}
+    {"id": "R5_DRIVE_T", "path": "Drivetrain", "fmt": { "len": 16, "max": 390.3, "min": -92, "mul": 0.00736, "add": -92, "unit": "celsius" }, "name": "Drivetrain part temperature", "description": "Probable. Which part it is, is not known. After the car has slept, it shows 0 degrees until the ignition is on."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019F"}, "freq": 2,
   "signals": [
-    {"id": "R5_TRQ_019F", "path": "Drivetrain", "fmt": { "len": 16, "max": 5529.5, "min": -1024, "div": 10, "add": -1024, "unit": "newtonMeters" }, "name": "Drivetrain torque", "description": "Not checked."}
+    {"id": "R5_TRQ_019F", "path": "Drivetrain", "fmt": { "len": 16, "max": 5529.5, "min": -1024, "div": 10, "add": -1024, "unit": "newtonMeters" }, "name": "Drivetrain torque", "description": "Probable. Grows with the acceleration of the car. Close to the motor torque, but not equal to it."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01BA"}, "freq": 5,
   "signals": [
@@ -252,7 +252,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A2"}, "freq": 2,
   "signals": [
-    {"id": "R5_BRAKE_REQ_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Braking demand, raw", "description": "Not checked."}
+    {"id": "R5_BRAKE_REQ_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Braking demand, raw", "description": "Probable. Grew with the brake pressure on one trip. The unit is not known."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A3"}, "freq": 0.25,
   "signals": [
@@ -297,7 +297,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "038E"}, "freq": 30,
   "signals": [
-    {"id": "R5_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Atmospheric pressure", "description": "Probable. Falls as the altitude rises, but by less than expected."}
+    {"id": "R5_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilopascal" }, "name": "Atmospheric pressure", "suggestedMetric": "barometricPressure", "description": "Reads low at speed, by up to about 0.6 kPa, perhaps because of the airflow around the sensor."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0394"}, "freq": 1,
   "signals": [
@@ -309,7 +309,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0433"}, "freq": 300,
   "signals": [
-    {"id": "R5_VSS_AVG", "path": "Stats", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "kilometersPerHour" }, "name": "Average speed", "description": "Not checked."}
+    {"id": "R5_VSS_AVG", "path": "Stats", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "kilometersPerHour" }, "name": "Average speed", "description": "Probable. Goes up when the car is faster than this average, and down when it is slower."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "10D4"}, "freq": 10,
   "signals": [
@@ -403,7 +403,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30D0"}, "freq": 3600,
   "signals": [
-    {"id": "R5_CHG_DC_DONE_CNT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Fast charges completed, count", "description": "Not checked."}
+    {"id": "R5_CHG_DC_DONE_CNT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Fast charges completed, count", "description": "Probable, checked on few events."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30D3"}, "freq": 3600,
   "signals": [
@@ -435,7 +435,7 @@
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "5015"}, "freq": 10,
   "signals": [
-    {"id": "R5_PLUG_UNLOCK_RAW", "path": "Battery.Charging", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Charge plug unlocked, raw", "description": "Not checked."}
+    {"id": "R5_PLUG_UNLOCK_RAW", "path": "Battery.Charging", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Charge plug unlocked, raw", "description": "Reads 1 with the flap open and no plug, during part of a charge, and from its end until the plug is removed. The meaning is a guess."}
   ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "501E"}, "freq": 15,
   "signals": [
@@ -1070,7 +1070,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9210"}, "freq": 3600,
   "signals": [
-    {"id": "R5_HVBAT_FULL_CNT", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Full charges, count", "description": "Not checked against another reading."}
+    {"id": "R5_HVBAT_FULL_CNT", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Full charges, count", "description": "Went up by one after the one full charge followed, and not after shorter ones."}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9215"}, "freq": 300,
   "signals": [
@@ -1245,7 +1245,7 @@
   ]},
 { "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "cmd": {"22": "5029"}, "freq": 10,
   "signals": [
-    {"id": "R5_AC_A_MAX", "path": "Battery.Charging", "fmt": { "len": 16, "max": 6348.9, "min": -204.6, "div": 10, "add": -204.6, "unit": "amps" }, "name": "Mains current limit", "description": "Not checked."}
+    {"id": "R5_AC_A_MAX", "path": "Battery.Charging", "fmt": { "len": 16, "max": 6348.9, "min": -204.6, "div": 10, "add": -204.6, "unit": "amps" }, "name": "Mains current limit", "description": "Probable. Steady at the rating of the wallbox during a charge, but lower when the charger draws little, so perhaps a setpoint. Read with a single wallbox rating."}
   ]},
 { "hdr": "DADD", "rax": "DAF1DD", "fcm1": true, "cmd": {"22": "5032"}, "freq": 10,
   "signals": [
