@@ -7,35 +7,35 @@
     { "hdr": "DADF", "type": "motor" }
   ],
   "commands": [
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "0100"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "0100"}, "freq": 0.25,
   "signals": [
     {"id": "R5_STEER_ANGLE", "path": "Movement", "fmt": { "len": 16, "max": 3276.8, "min": -3276.7, "div": 10, "add": -3276.7, "unit": "degrees" }, "name": "Steering wheel angle", "description": "Not checked against another reading."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B00"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B00"}, "freq": 0.25,
   "signals": [
     {"id": "R5_WHEEL_FL", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B01"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B01"}, "freq": 0.25,
   "signals": [
     {"id": "R5_WHEEL_FR", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B02"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B02"}, "freq": 0.25,
   "signals": [
     {"id": "R5_WHEEL_RL", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B03"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B03"}, "freq": 0.25,
   "signals": [
     {"id": "R5_WHEEL_RR", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B07"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B07"}, "freq": 0.25,
   "signals": [
     {"id": "R5_ACCEL_ESC", "path": "Movement", "fmt": { "len": 8, "max": 12.8, "min": -12.7, "div": 10, "add": -12.7, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration, brake module", "description": "Probable. An accelerometer, so the slope of the road counts. Its zero is slightly off."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0B"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0B"}, "freq": 0.25,
   "signals": [
     {"id": "R5_LAT_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 2.55, "min": -2.54, "div": 50, "add": -2.54, "unit": "gravity" }, "name": "Lateral acceleration", "description": "Neither the scale nor the side that reads positive is checked."}
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0E"}, "freq": 1,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B0E"}, "freq": 0.25,
   "signals": [
     {"id": "R5_BRAKE_P", "path": "Control", "fmt": { "len": 8, "max": 127, "min": -128, "sign": true, "unit": "bars" }, "name": "Brake pressure", "description": "Probable. The scale was not checked against a pressure."}
   ]},
@@ -48,7 +48,7 @@
         }}
     }
   ]},
-{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B15"}, "freq": 2,
+{ "hdr": "DA2D", "rax": "DAF12D", "fcm1": true, "cmd": {"22": "4B15"}, "freq": 1,
   "signals": [
     {"id": "R5_BRAKE_LIGHTS", "path": "Lights", "name": "Brake lights", "description": "Not checked against another reading.", "fmt": {"len": 8, "map": {
           "0": { "description": "Off", "value": "OFF" },
@@ -208,15 +208,15 @@
   "signals": [
     {"id": "R5_VSS_01F0", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F3"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F3"}, "freq": 0.25,
   "signals": [
     {"id": "R5_BRAKE_PEDAL", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "noyes" }, "name": "Brake pedal pressed", "description": "Reads 1 while the module is asleep."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F5"}, "freq": 0.5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01F5"}, "freq": 0.25,
   "signals": [
     {"id": "R5_ACCEL_PEDAL", "path": "Control", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "percent" }, "name": "Accelerator pedal position", "description": "Probable. The full travel of the pedal was not read, so the scale is extrapolated."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "020D"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "020D"}, "freq": 0.25,
   "signals": [
     {"id": "R5_GEAR_SELECTOR", "path": "Transmission", "name": "Gear selector", "description": "There is no P position. Reads neutral whenever the car is off, asleep or charging.", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
           "2": { "description": "Reverse", "value": "REVERSE" },
@@ -229,7 +229,7 @@
   "signals": [
     {"id": "R5_MOTOR_TRQ_2", "path": "Drivetrain", "fmt": { "len": 16, "max": 4553.5, "min": -2000, "div": 10, "add": -2000, "unit": "newtonMeters" }, "name": "Motor torque, second reading", "description": "Probable. Follows the motor torque at the same scale."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0291"}, "freq": 0.5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0291"}, "freq": 0.25,
   "signals": [
     {"id": "R5_LONG_ACCEL", "path": "Movement", "fmt": { "len": 8, "max": 12.8, "min": -12.7, "mul": -1, "div": 10, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration", "suggestedMetric": "longitudinalAcceleration", "description": "Computed by the car from its speed, so the slope does not count."}
   ]},
@@ -254,7 +254,7 @@
   "signals": [
     {"id": "R5_BRAKE_REQ_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Braking demand, raw", "description": "Not checked."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A3"}, "freq": 0.5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02A3"}, "freq": 0.25,
   "signals": [
     {"id": "R5_MOTOR_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Motor torque", "description": "Negative when regenerating."}
   ]},
@@ -287,7 +287,7 @@
   "signals": [
     {"id": "R5_HVBAT_CAPACITY", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "kilowattHours" }, "name": "Usable energy at 100 % user state of charge", "suggestedMetric": "tractionBatteryCapacity", "description": "Whole kWh. Rises with the battery temperature."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0338"}, "freq": 2,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "0338"}, "freq": 1,
   "signals": [
     {"id": "R5_CRUISE_ACTIVE", "path": "Cruise control", "fmt": {"bix": 5, "len": 2, "max": 1, "add": -2, "unit": "noyes" }, "name": "Cruise control regulating", "suggestedMetric": "cruiseActive", "description": "The byte is a list of states: 0 off, 3 selected, 6 regulating, 4 suspended, 8 transient. Of the states seen, only 6 reads as yes."}
   ]},
@@ -354,7 +354,7 @@
   "signals": [
     {"id": "R5_CHG_E_SINCE_RESET", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "kilowattHours" }, "name": "Energy charged since last reset", "description": "Whole kilowatt-hours. Restarts from zero at times, perhaps when the trouble codes are cleared."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "3066"}, "freq": 0.5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "3066"}, "freq": 0.25,
   "signals": [
     {"id": "R5_DRIVER_TRQ", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Torque requested by the driver"}
   ]},
@@ -409,7 +409,7 @@
   "signals": [
     {"id": "R5_CHG_CNT", "path": "Battery.Charging", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charges longer than five minutes, count", "description": "Probable."}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30DC"}, "freq": 0.5,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30DC"}, "freq": 0.25,
   "signals": [
     {"id": "R5_MOTOR_RPM", "path": "Drivetrain", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "rpm" }, "name": "Motor speed"}
   ]},
@@ -501,7 +501,7 @@
   "signals": [
     {"id": "R5_AAT", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Outside temperature"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F4A6"}, "freq": 60,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F4A6"}, "freq": 30,
   "signals": [
     {"id": "R5_ODO", "path": "Trips", "fmt": { "len": 32, "max": 429496729.5, "div": 10, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
@@ -1056,7 +1056,7 @@
   "signals": [
     {"id": "R5_TRACTION_BAT_INPUT_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery input water temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 30,
   "signals": [
     {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Mileage stored by the battery", "description": "Updated in steps, not continuously. May read lower than the odometer of the car, by an offset of its own."}
   ]},
@@ -1076,7 +1076,7 @@
   "signals": [
     {"id": "R5_HVBAT_CHG_CNT", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charge counter, battery controller", "description": "Goes up at the end of a charge. What it counts exactly is not established."}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 60,
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 5,
   "signals": [
     {"id": "R5_TRACTION_BAT",             "path": "Battery.Faults", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating"},
     {"id": "R5_CELLS_OVERVOLAGE",         "path": "Battery.Faults", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high"},
