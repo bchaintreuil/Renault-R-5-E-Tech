@@ -7,5 +7,5 @@ test_cases:
     R5_AVG_V_CELLS: 355.5
   response: 18DAF1DB0762900600058E00
 - expected_values:
-    R5_AVG_V_CELLS: 375.0
+    R5_AVG_V_CELLS: 375
   response: 18DAF1DB076290060005DC00
